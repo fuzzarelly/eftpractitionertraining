@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script src="https://unpkg.com/lucide@latest"></script>
 <script type="speculationrules">
 {
@@ -85,6 +85,7 @@
       <a href="#enrol" class="btn btn--primary">Enrol Now - $497</a>
       <a href="quiz.html" class="btn btn--ghost-light">Take the Quiz - Is This Right For You?</a>
     </div>
+    <div class="cta-note">14-day money-back guarantee · Lifetime access · Self-paced</div>
   </div>
 </section>
 
@@ -432,6 +433,7 @@
       <a href="#enrol" class="btn btn--primary">Enrol Now - $497</a>
       <a href="quiz.html" class="btn btn--ghost-light">Take the Quiz First</a>
     </div>
+    <div class="cta-note">14-day money-back guarantee · Lifetime access · Self-paced</div>
   </div>
 </section>
 
@@ -621,7 +623,13 @@
         <a href="https://buy.stripe.com/dRm28rcon0DP2Ti1xS4wM1h" class="btn btn--ghost-light" target="_blank" rel="noopener noreferrer" data-cta="pricing" data-plan="plan">Start with $200</a>
       </div>
     </div>
-    <p class="pricing__guarantee"><strong>14-day, no-questions-asked money-back guarantee.</strong> If you are not satisfied for any reason, email Michael within 14 days of your first payment and you'll receive a full refund within 48 hours. The guarantee applies to the first payment on the payment plan.</p>
+    <div class="guarantee-box reveal">
+      <i data-lucide="shield-check" class="guarantee-box__icon" aria-hidden="true"></i>
+      <div class="guarantee-box__body">
+        <h3 class="guarantee-box__title">14-Day Money-Back Guarantee</h3>
+        <p>If you are not satisfied for any reason, email Michael within 14 days of your first payment and you'll receive a full refund within 48 hours. No questions asked. On the payment plan, the guarantee covers your first payment.</p>
+      </div>
+    </div>
     <div class="pricing__call">
       <a href="quiz.html" class="btn btn--ghost-light">Not sure? Take the 60-second quiz first</a>
     </div>
@@ -696,6 +704,16 @@
         </button>
         <div class="faq__answer">
           <p>Yes. The default currency is USD, but Stripe handles the conversion automatically at checkout. Your card will be charged in your local currency at the current exchange rate. You can check the equivalent at xe.com before purchasing if you'd like to see the conversion first.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" aria-expanded="false">
+          <span class="faq__q-text">What if the training isn't right for me?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__answer">
+          <p>You're covered by a 14-day money-back guarantee. If you are not satisfied for any reason, email Michael within 14 days of your first payment and you'll receive a full refund within 48 hours. No questions asked. On the payment plan, the guarantee covers your first payment.</p>
         </div>
       </div>
 

@@ -221,6 +221,12 @@ p:last-child{margin-bottom:0}
 .pricing__guarantee{font-size:.875rem;color:var(--on-dark-m);margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(250,247,243,.09);max-width:520px;margin-left:auto;margin-right:auto;line-height:1.65}
 .pricing__guarantee strong{color:var(--on-dark)}
 .pricing__call{margin-top:1.25rem}
+.guarantee-box{display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center;background:rgba(79,128,112,.1);border:1.5px solid var(--sage);border-radius:var(--r-lg);padding:1.5rem 1.375rem;max-width:580px;margin:0 auto}
+@media(min-width:600px){.guarantee-box{flex-direction:row;align-items:flex-start;gap:1.125rem;text-align:left;padding:1.5rem 1.75rem}}
+.guarantee-box__icon{width:34px;height:34px;color:#7FBFAD;flex-shrink:0}
+.guarantee-box__title{color:var(--on-dark);font-size:1.125rem;margin-bottom:.375rem}
+.guarantee-box p{font-size:.9375rem;color:var(--on-dark-m);line-height:1.65}
+.cta-note{font-size:.875rem;color:var(--on-dark-m);margin-top:1rem;text-align:center}
 
 /* TRIPWIRE */
 .tripwire{background:var(--terracotta);padding:2.5rem 0}
