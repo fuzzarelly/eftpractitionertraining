@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=12">
 <script type="speculationrules">
 {
   "prefetch": [{
@@ -68,26 +68,7 @@
     </div>
 
     <div class="cg-hero__cover">
-      <div class="cg-cover" role="img" aria-label="Cover of the EFT Schools Comparison Guide, a free 8-page PDF">
-        <div class="cg-cover__book" aria-hidden="true">
-          <div class="cg-cover__page cg-cover__page--2"></div>
-          <div class="cg-cover__page cg-cover__page--1"></div>
-          <div class="cg-cover__front">
-            <span class="cg-cover__kicker">Free PDF Guide</span>
-            <span class="cg-cover__title">The EFT Schools Comparison Guide</span>
-            <span class="cg-cover__rule"></span>
-            <span class="cg-cover__tagline">5 schools. 12 criteria. One honest comparison.</span>
-            <span class="cg-cover__matrix">
-              <i></i><i></i><i class="is-hi"></i><i></i>
-              <i></i><i class="is-hi"></i><i></i><i></i>
-              <i></i><i></i><i></i><i class="is-hi"></i>
-              <i class="is-hi"></i><i></i><i></i><i></i>
-            </span>
-            <span class="cg-cover__foot">Michael Hetherington<br>eftpractitionertraining.com</span>
-          </div>
-          <span class="cg-cover__badge">8 pages</span>
-        </div>
-      </div>
+      <div class="cg-cover cg-cover--img"><img src="assets/comparison-guide-cover.png" alt="Cover of the EFT Schools Comparison Guide: Overview of EFT Level 1 and 2 Practitioner Training Programs" class="cover-img" width="528" height="673" fetchpriority="high"></div>
     </div>
 
     <div class="cg-hero__form">
@@ -103,6 +84,7 @@
           <!-- no botz please -->
           <div aria-hidden="true" style="position:absolute;left:-5000px;"><input autocomplete="off" name="a_password" tabindex="-1" type="text" value=""/></div>
           <button type="submit" class="guide__submit">Send me the free guide</button>
+          <p class="cg-form-card__trust">Over 500 students enrolled in this training across 35+ countries. Sent straight to your inbox.</p>
           <p class="guide__privacy">No spam. Unsubscribe any time.</p>
         </form>
       </div>
@@ -191,14 +173,52 @@
     </div>
 
     <div class="cg-why__stats reveal reveal-delay-2">
-      <div class="cg-why__stat"><span class="cg-why__num">88,000<em>+</em></span><span class="cg-why__stat-label">Books sold</span></div>
-      <div class="cg-why__stat"><span class="cg-why__num">55,000<em>+</em></span><span class="cg-why__stat-label">Students worldwide</span></div>
-      <div class="cg-why__stat"><span class="cg-why__num">800<em>+</em></span><span class="cg-why__stat-label">Student reviews</span></div>
+      <div class="cg-why__stat"><span class="cg-why__num"><span data-count="15">15</span><em>+</em></span><span class="cg-why__stat-label">Years teaching EFT</span></div>
+      <div class="cg-why__stat"><span class="cg-why__num"><span data-count="42000">42,000</span><em>+</em></span><span class="cg-why__stat-label">YouTube subscribers</span></div>
+      <div class="cg-why__stat"><span class="cg-why__num"><span data-count="500">500</span><em>+</em></span><span class="cg-why__stat-label">Students in this training across 35+ countries</span></div>
+      <div class="cg-why__stat"><span class="cg-why__num"><span data-count="800">800</span><em>+</em></span><span class="cg-why__stat-label">Student and client reviews</span></div>
     </div>
     <ul class="cg-why__creds reveal reveal-delay-3" aria-label="Qualifications">
       <li class="cg-why__cred">Bachelor of Health Science in Chinese Medicine and Acupuncture</li>
-      <li class="cg-why__cred">Graduate Certificate in Education and Career Counselling</li>
+      <li class="cg-why__cred">Graduate Certificate in Education and Counselling</li>
     </ul>
+  </div>
+</section>
+
+
+<!-- ====================================================
+     3b. STUDENT TESTIMONIALS (same cards as thankyou.html)
+     ==================================================== -->
+<section class="ty-proof cg-proof" aria-labelledby="cg-proof-h2">
+  <div class="container cg-wide">
+    <div class="cg-proof__inner">
+      <span class="t-eyebrow reveal">What students say</span>
+      <h2 id="cg-proof-h2" class="cg-serif-h2 reveal">Real results from real practitioners</h2>
+      <div class="ty-proof__cards">
+        <div class="ty-proof__card reveal reveal-delay-1">
+          <span class="ty-proof__quote-mark" aria-hidden="true">&#8220;</span>
+          <p class="ty-proof__text">I looked at four different schools before choosing this one. The accreditation, the price, and the quality of the content made it a clear decision. I've now been practising professionally for two years.</p>
+          <div class="ty-proof__author">
+            <div class="ty-proof__avatar" aria-hidden="true">SR</div>
+            <div>
+              <p class="ty-proof__name">Sarah R.</p>
+              <p class="ty-proof__role">EFT Practitioner, Australia</p>
+            </div>
+          </div>
+        </div>
+        <div class="ty-proof__card reveal reveal-delay-2">
+          <span class="ty-proof__quote-mark" aria-hidden="true">&#8220;</span>
+          <p class="ty-proof__text">Michael's course gave me everything I needed to start seeing clients with confidence. The accreditation meant I could get insurance straight away, which was a big deal for me.</p>
+          <div class="ty-proof__author">
+            <div class="ty-proof__avatar" aria-hidden="true">JM</div>
+            <div>
+              <p class="ty-proof__name">Jessica M.</p>
+              <p class="ty-proof__role">EFT Practitioner, United Kingdom</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -217,7 +237,7 @@
     <span class="label reveal">Free download</span>
     <h2 id="cg-final-h2" class="cg-serif-h2 reveal">Get Your Free Copy of the EFT Schools Comparison Guide</h2>
     <p class="cg-final__sub reveal reveal-delay-1">8 pages, 5 schools, 12 criteria. Free, and sent straight to your inbox.</p>
-    <a href="#get-guide" class="btn btn--primary cg-final__btn reveal reveal-delay-2" data-scroll-to-form>Send me the free guide</a>
+    <div class="reveal reveal-delay-2"><a href="#get-guide" class="btn btn--orange cg-final__btn" data-scroll-to-form>Send me the free guide</a></div>
     <p class="cg-final__note">No spam. Unsubscribe any time.</p>
   </div>
 </section>
@@ -225,7 +245,7 @@
 
 <footer class="footer" role="contentinfo">
   <div class="container">
-    <p class="footer__copy">Copyright 2026 eftpractitionertraining.com</p>
+    <p class="footer__copy">Copyright 2027 eftpractitionertraining.com</p>
     <nav class="footer__links" aria-label="Footer links">
       <a href="https://www.michaelhetherington.com/terms-and-conditions-eft-training-1" class="footer__link" target="_blank" rel="noopener noreferrer">Terms</a>
       <a href="mailto:info@michaelhetherington.com.au" class="footer__link">Contact</a>
@@ -244,6 +264,27 @@
       }, 600);
     });
   });
+
+  // Stats count up once when scrolled into view (numbers are already in the HTML, so no-JS shows them as-is).
+  (function () {
+    var els = document.querySelectorAll('[data-count]');
+    if (!els.length || !window.IntersectionObserver || !window.requestAnimationFrame) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function run(el) {
+      var target = parseInt(el.getAttribute('data-count'), 10), start = null, dur = 1600;
+      function tick(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { run(e.target); obs.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { el.textContent = '0'; obs.observe(el); });
+  })();
 </script>
 <script src="https://cdn.sendfox.com/js/form.js" charset="utf-8"></script>
 </body>

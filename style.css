@@ -496,7 +496,8 @@ p:last-child{margin-bottom:0}
 .cg-why__note p{font-family:'Lora',Georgia,serif;font-size:1.0625rem;line-height:1.8;color:#C8DFEF}
 .cg-why__sign{font-family:'Outfit',system-ui,sans-serif!important;font-size:1rem!important;font-weight:500;color:#fff!important;margin-top:1.25rem}
 .cg-why__sign span{display:block;font-weight:400;font-size:.875rem;color:#C8DFEF}
-.cg-why__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:640px;margin:2.75rem auto 0;padding-top:2.25rem;border-top:1px solid rgba(255,255,255,.15)}
+.cg-why__stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1rem;max-width:820px;margin:2.75rem auto 0;padding-top:2.25rem;border-top:1px solid rgba(255,255,255,.15)}
+@media(min-width:640px){.cg-why__stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cg-why__stat{display:flex;flex-direction:column;align-items:center}
 .cg-why__num{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.625rem,5vw,2.5rem);line-height:1;color:#fff}
 .cg-why__num em{font-style:normal;color:#E8924A}
@@ -504,11 +505,109 @@ p:last-child{margin-bottom:0}
 .cg-why__creds{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1.75rem auto 0;max-width:720px}
 .cg-why__cred{font-size:.875rem;color:#fff;background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.22);border-radius:20px;padding:.375rem .875rem}
 
+/* Form card: centred text */
+.cg-form-card{text-align:center}
+.cg-form-card .guide__input{text-align:center}
+
+/* Orange buttons (dark text keeps 6:1 contrast on the brand amber) */
+.cg-form-card .guide__submit{background:#E8924A;border-color:#E8924A;color:#1C2830;font-weight:500;transition:background-color .2s ease,transform .2s ease}
+.cg-form-card .guide__submit:hover{background:#DD8238;border-color:#DD8238;opacity:1;transform:translateY(-1px)}
+.cg-form-card .guide__submit:focus-visible{outline:2px solid #1A4B73;outline-offset:2px}
+
+/* Page-load animation: CSS only (transform + opacity), no extra files */
+@keyframes cg-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes cg-book-in{from{opacity:0;transform:rotateY(-32deg) rotateX(6deg) translateY(24px)}to{opacity:1;transform:rotateY(-14deg) rotateX(3deg)}}
+@keyframes cg-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes cg-sheen{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(460%) skewX(-20deg)}}
+.cg-hero__intro .cg-pill{animation:cg-rise .7s cubic-bezier(.2,.7,.2,1) .05s both}
+.cg-hero h1{animation:cg-rise .8s cubic-bezier(.2,.7,.2,1) .15s both}
+.cg-hero__sub{animation:cg-rise .8s cubic-bezier(.2,.7,.2,1) .28s both}
+.cg-form-card{animation:cg-rise .8s cubic-bezier(.2,.7,.2,1) .35s both}
+.cg-cover{animation:cg-float 7s ease-in-out 1.6s infinite}
+.cg-cover__book{animation:cg-book-in 1.1s cubic-bezier(.2,.7,.2,1) .45s both}
+.cg-form-card .guide__submit{position:relative;overflow:hidden}
+.cg-form-card .guide__submit::after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:rgba(255,255,255,.35);transform:translateX(-160%) skewX(-20deg);animation:cg-sheen 1.1s ease-in-out 1.4s 1 both;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .cg-hero__intro .cg-pill,.cg-hero h1,.cg-hero__sub,.cg-form-card,.cg-cover,.cg-cover__book{animation:none}
+  .cg-form-card .guide__submit::after{display:none}
+  .cg-inside .reveal,.cg-why .reveal,.cg-final .reveal{opacity:1;transform:none;transition:none}
+}
+
 /* Final CTA */
 .cg-final .cg-serif-h2{max-width:640px;margin:0 auto}
 .cg-final__sub{font-size:1.0625rem;color:var(--body);margin:1rem auto 1.75rem;max-width:520px}
 .cg-final__btn{font-size:1rem;padding:.9375rem 2rem}
 .cg-final__note{font-size:.875rem;color:var(--muted);margin-top:.875rem}
+
+/* Trust line under the guide form button */
+.cg-form-card__trust{font-size:.875rem;color:var(--body);line-height:1.55;margin-top:.375rem}
+
+/* ============================================================
+   SHARED: orange primary button + testimonial cards
+   (comparison-guide.html, thankyou.html)
+   ============================================================ */
+.btn--orange{background:#E8924A;border-color:#E8924A;color:#1C2830;transition:background-color .2s ease,transform .2s ease}
+.btn--orange:hover{background:#DD8238;border-color:#DD8238;opacity:1;transform:translateY(-1px)}
+.btn--orange:focus-visible{outline:2px solid #1A4B73;outline-offset:2px}
+.nav__btn--orange{background:#E8924A;color:#1C2830}
+.nav__btn--orange:hover{background:#DD8238}
+.nav__mobile .nav__btn--orange{color:#1C2830}
+
+.ty-proof{background:#1A4B73;padding:3.5rem 0 4rem;text-align:center}
+.ty-proof .t-eyebrow{margin-bottom:.75rem}
+.ty-proof h2{color:#fff;margin-bottom:2rem}
+.ty-proof__cards{display:flex;flex-direction:column;gap:1rem;max-width:760px;margin:0 auto}
+@media(min-width:640px){.ty-proof__cards{flex-direction:row}}
+.ty-proof__card{flex:1;display:flex;flex-direction:column;background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.18);border-radius:12px;padding:1.625rem 1.5rem;text-align:left}
+.ty-proof__quote-mark{display:block;font-family:'DM Serif Display',Georgia,serif;font-size:2.75rem;line-height:.8;color:#E8924A;margin-bottom:.5rem}
+.ty-proof__text{font-family:'Lora',Georgia,serif;font-style:italic;font-size:1rem;line-height:1.8;color:#C8DFEF;margin-bottom:1.25rem;flex:1}
+.ty-proof__author{display:flex;align-items:center;gap:.75rem}
+.ty-proof__avatar{width:40px;height:40px;border-radius:50%;background:rgba(232,146,74,.18);display:flex;align-items:center;justify-content:center;font-family:'Outfit',system-ui,sans-serif;font-size:.75rem;font-weight:500;color:#F2B888;flex-shrink:0}
+.ty-proof__name{font-family:'Outfit',system-ui,sans-serif;font-size:.9375rem;font-weight:500;color:#fff;margin-bottom:.125rem}
+.ty-proof__role{font-size:.875rem;color:#C8DFEF;margin:0}
+.cg-proof{padding-top:0}
+.cg-proof__inner{border-top:1px solid rgba(255,255,255,.15);padding-top:3rem}
+
+/* Light page-load rise, reusable */
+.anim-rise{animation:cg-rise .8s cubic-bezier(.2,.7,.2,1) both}
+.anim-d1{animation-delay:.08s}.anim-d2{animation-delay:.18s}.anim-d3{animation-delay:.28s}.anim-d4{animation-delay:.38s}.anim-d5{animation-delay:.48s}
+@media(prefers-reduced-motion:reduce){.anim-rise{animation:none}}
+
+/* ============================================================
+   THANK YOU PAGE (thankyou.html)
+   ============================================================ */
+.ty-hero{background:var(--warm-white);padding:3.25rem 1.25rem 3.5rem;text-align:center}
+@media(min-width:640px){.ty-hero{padding:4.25rem 1.25rem 4.5rem}}
+.ty-hero__check{width:60px;height:60px;border-radius:50%;background:var(--sage-light);border:1.5px solid var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.ty-hero__check svg{width:28px;height:28px;color:var(--sage)}
+.ty-hero h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(2rem,5.5vw,3rem);line-height:1.12;letter-spacing:-.02em;color:#1A4B73;margin:1rem auto 1rem;max-width:780px}
+.ty-hero__lead{font-size:1.0625rem;line-height:1.75;color:var(--body);max-width:540px;margin:0 auto 2rem}
+.ty-hero__cover{display:flex;justify-content:center;margin:0 auto 2.25rem}
+.ty-hero__inbox{display:flex;align-items:flex-start;gap:.75rem;max-width:520px;margin:0 auto;background:#fff;border:1.5px solid var(--sage);border-radius:12px;padding:1.125rem 1.25rem;text-align:left;font-size:.9375rem;color:var(--body);line-height:1.6}
+.ty-hero__inbox svg{width:22px;height:22px;color:var(--sage);flex-shrink:0;margin-top:1px}
+.ty-hero__inbox strong{color:var(--charcoal);font-weight:500}
+.ty-hero__back{display:inline-flex;align-items:center;gap:.375rem;margin-top:1.5rem;font-size:.875rem;color:var(--muted);border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.ty-hero__back:hover{color:var(--sage);border-bottom-color:var(--sage)}
+.ty-hero__back svg{width:14px;height:14px}
+
+.ty-bridge{background:var(--sage-light);padding:3.75rem 0 4rem;text-align:center}
+.ty-bridge .cg-serif-h2{margin-bottom:.875rem}
+.ty-bridge__sub{font-size:1rem;color:var(--body);max-width:540px;margin:0 auto 2.25rem;line-height:1.7}
+.ty-bridge__cards{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;max-width:880px;margin:0 auto 2.25rem}
+@media(min-width:640px){.ty-bridge__cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ty-bridge__card{background:#fff;border:.5px solid var(--stone-mid);border-radius:12px;padding:1.5rem 1.375rem;text-align:left}
+.ty-bridge__card-icon{width:24px;height:24px;color:#E8924A;margin-bottom:.75rem}
+.ty-bridge__card h3{font-size:1.0625rem;margin-bottom:.375rem}
+.ty-bridge__card p{font-size:.9375rem;color:var(--body);line-height:1.6;margin:0}
+.ty-bridge__email{font-size:.875rem;color:var(--muted);margin-top:1.5rem}
+.ty-bridge__email a{color:var(--sage);border-bottom:1px solid rgba(79,128,112,.35)}
+.ty-bridge__email a:hover{border-bottom-color:var(--sage)}
+
+.ty-cta{background:var(--warm-white);padding:3.75rem 0 4rem;text-align:center}
+.ty-cta .cg-serif-h2{margin-bottom:.875rem}
+.ty-cta__sub{font-size:1rem;color:var(--body);max-width:500px;margin:0 auto 1.75rem;line-height:1.7}
+.ty-cta__guarantee{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1.5rem;font-size:.875rem;color:var(--muted)}
+.ty-cta__guarantee svg{width:16px;height:16px;color:var(--sage);flex-shrink:0}
 
 /* LEFT-ALIGN OVERRIDES: elements that must not inherit .section centering */
 .pain__bullet,.pain__bullet div{text-align:left}
@@ -522,3 +621,9 @@ p:last-child{margin-bottom:0}
 .bio__content{text-align:left}
 .accreditation__insurance{text-align:left}
 .guide__content{text-align:left}
+
+/* Real guide cover image (assets/comparison-guide-cover.png, 528x673: shown at half size for retina sharpness) */
+.cg-cover--img{padding:0;perspective:none}
+.cover-img{display:block;width:220px;height:auto;border-radius:6px;box-shadow:0 1px 2px rgba(20,40,60,.18),0 22px 44px -16px rgba(20,40,60,.45);animation:cg-rise .9s cubic-bezier(.2,.7,.2,1) .4s both}
+@media(min-width:900px){.cover-img{width:264px}}
+@media(prefers-reduced-motion:reduce){.cover-img{animation:none}}
