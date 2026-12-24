@@ -21,13 +21,13 @@
   <script src="track.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Is the EFT Practitioner Training Right For You? | Free 60-Second Quiz</title>
-  <meta name="description" content="Take this free 60-second quiz to find out if the EFT Practitioner Training program is the right next step for you. No email required.">
+  <title>Is the EFT Practitioner Training Right For You? | Free 2-Minute Quiz</title>
+  <meta name="description" content="Take this free 2-minute quiz to find out if the EFT Practitioner Training program is the right next step for you, with a personalised readiness result.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=13">
 <script type="speculationrules">
 {
   "prefetch": [{
@@ -61,7 +61,7 @@
   <div class="container quiz-wrap">
 
     <div class="quiz-header">
-      <span class="label">60-second quiz · no email required</span>
+      <span class="label">Takes 2 minutes · Free personalised readiness result</span>
       <h1 id="quiz-h1">Is This Training Right For You?</h1>
       <p class="quiz-subtext">Answer 6 quick questions and find out if the EFT Practitioner Training program is the right next step for where you are right now.</p>
     </div>
@@ -78,6 +78,31 @@
       <div class="quiz-options" id="options-list"></div>
     </div>
 
+    <!-- CALCULATING PAUSE (shown briefly after the last answer) -->
+    <div class="quiz-calc" id="quiz-calc" role="status" aria-live="polite" hidden>
+      <span class="quiz-calc__spinner" aria-hidden="true"></span>
+      <p>Calculating your readiness result...</p>
+    </div>
+
+    <!-- EMAIL GATE (SendFox). The form's id and action are set from SENDFOX_QUIZ_FORM in the quiz script below. -->
+    <div class="quiz-gate" id="email-gate" hidden>
+      <h2 id="email-gate-h2" tabindex="-1">Your EFT Practitioner Readiness Result is ready</h2>
+      <p class="quiz-gate__sub">Enter your first name and email below to unlock your full result right here on the page (we'll also email you a copy).</p>
+      <form method="post" class="sendfox-form quiz-gate__form" data-async="true" data-recaptcha="false" aria-labelledby="email-gate-h2">
+        <label for="quiz_first_name" class="sr-only">First name</label>
+        <input id="quiz_first_name" class="guide__input" type="text" name="first_name" placeholder="First name" required autocomplete="given-name">
+        <label for="quiz_email" class="sr-only">Email</label>
+        <input id="quiz_email" class="guide__input" type="email" name="email" placeholder="Your email address" required autocomplete="email">
+        <!-- no botz please -->
+        <div aria-hidden="true" style="position:absolute;left:-5000px;"><input autocomplete="off" name="a_password" tabindex="-1" type="text" value=""/></div>
+        <button type="submit" class="btn btn--orange quiz-gate__submit">Show My Readiness Result</button>
+        <p class="quiz-gate__privacy">No spam. Unsubscribe any time.</p>
+      </form>
+    </div>
+
+    <div id="result">
+    <p class="quiz-result__inbox" id="result-inbox" hidden></p>
+
     <!-- RESULT: STRONG FIT -->
     <div class="quiz-result" id="result-strong">
       <svg class="quiz-result__icon" width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -91,15 +116,14 @@
         <p>You can start right away. Enrolment is open and you get instant access to every module.</p>
       </div>
       <div class="cta-group">
-        <a href="/#enrol" class="btn btn--primary">Enrol Now - $497</a>
-        <a href="https://tidycal.com/michaelhetherington/free-30min-consult-eft-training-program" class="btn btn--ghost-dark" target="_blank" rel="noopener noreferrer">Book a free call first</a>
+        <a href="/#enrol" class="btn btn--orange">Enrol Now - $497</a>
       </div>
       <span class="quiz-result__note">14-day money-back guarantee. No questions asked.</span>
       <div class="quiz-result__guide-offer">
         <span class="label">Free download</span>
         <h3>Want to compare your options first?</h3>
-        <p>Grab the free EFT Schools Comparison Guide, a 10-page PDF comparing the top 5 EFT schools on price, accreditation, and teaching style.</p>
-        <a href="/#guide" class="btn btn--primary">Get the Comparison Guide</a>
+        <p>Grab the free EFT Schools Comparison Guide, an 8-page PDF comparing the top 5 EFT schools on price, accreditation, format, case studies, and guarantee policies.</p>
+        <a href="/comparison-guide.html" class="btn btn--primary">Get the Comparison Guide</a>
       </div>
       <a href="/" class="quiz-result__back">&larr; Return to main page</a>
     </div>
@@ -115,17 +139,16 @@
       <div class="quiz-result__body">
         <p>Based on your answers, this training could be a great fit. You've got a few open questions, maybe around time, the case study process, or whether now is the right moment, and that's completely normal.</p>
         <p>Most people in your position find those questions answer themselves once they're inside the course. It only takes 1 to 2 hours a week, and enrolling comes with a 14-day money-back guarantee, so there's very little risk in simply getting started.</p>
-        <p>If you'd still like to talk it through first, you're welcome to book a short call with Michael.</p>
+        <p>If you'd still like to talk it through first, you're welcome to email Michael at <a href="mailto:info@michaelhetherington.com.au" style="color:var(--sage)">info@michaelhetherington.com.au</a>.</p>
       </div>
       <div class="cta-group">
-        <a href="/#enrol" class="btn btn--primary">Enrol Now - $497</a>
-        <a href="https://tidycal.com/michaelhetherington/free-30min-consult-eft-training-program" class="btn btn--ghost-dark" target="_blank" rel="noopener noreferrer">Or book a free call first</a>
+        <a href="/#enrol" class="btn btn--orange">Enrol Now - $497</a>
       </div>
       <div class="quiz-result__guide-offer">
         <span class="label">Free download</span>
         <h3>Want to compare your options first?</h3>
-        <p>Grab the free EFT Schools Comparison Guide, a 10-page PDF comparing the top 5 EFT schools on price, accreditation, and teaching style.</p>
-        <a href="/#guide" class="btn btn--primary">Get the Comparison Guide</a>
+        <p>Grab the free EFT Schools Comparison Guide, an 8-page PDF comparing the top 5 EFT schools on price, accreditation, format, case studies, and guarantee policies.</p>
+        <a href="/comparison-guide.html" class="btn btn--primary">Get the Comparison Guide</a>
       </div>
       <a href="/" class="quiz-result__back">&larr; Return to main page</a>
     </div>
@@ -140,16 +163,17 @@
       <h2>This Might Not Be the Right Time</h2>
       <div class="quiz-result__body">
         <p>Based on your answers, either the time commitment or the readiness to invest isn't quite there yet, and that's a completely reasonable place to be. Worth knowing though: the training only needs around 1 to 2 hours a week, so it may be more doable than it first looks.</p>
-        <p>Rather than enrolling before you're ready, start by getting a clearer picture of what's out there. The free EFT Schools Comparison Guide compares the top 5 EFT schools on price, accreditation, and teaching style.</p>
+        <p>Rather than enrolling before you're ready, start by getting a clearer picture of what's out there. The free EFT Schools Comparison Guide compares the top 5 EFT schools on price, accreditation, format, case studies, and guarantee policies.</p>
         <p>When the timing is right, this training will still be here.</p>
       </div>
       <div class="cta-group">
         <a href="/#enrol" class="btn btn--ghost-dark">Enrol Now Anyway</a>
-        <a href="/#guide" class="btn btn--primary">Get the Comparison Guide</a>
+        <a href="/comparison-guide.html" class="btn btn--primary">Get the Comparison Guide</a>
       </div>
-      <span class="quiz-result__note">Or <a href="https://tidycal.com/michaelhetherington/free-30min-consult-eft-training-program" style="color:var(--sage)" target="_blank" rel="noopener noreferrer">book a free call with Michael</a> if you'd like to talk it through.</span>
+      <span class="quiz-result__note">Questions first? Email Michael at <a href="mailto:info@michaelhetherington.com.au" style="color:var(--sage)">info@michaelhetherington.com.au</a> and he'll happily talk it through.</span>
       <a href="/" class="quiz-result__back">&larr; Return to main page</a>
     </div>
+    </div><!-- /#result -->
 
     <div class="quiz-footer">
       <p>EFT Practitioner Training · Created by Michael Hetherington</p>
@@ -171,6 +195,16 @@
 
 <script src="main.js?v=3"></script>
 <script>
+/* =====================================================================
+   >>> SENDFOX QUIZ FORM ID: SWAP THIS ONE VALUE <<<
+   In SendFox, open the quiz form's embed code and copy the last part of
+   its action URL: https://sendfox.com/form/m44x5n/XXXXXX  ->  'XXXXXX'
+   While this still says REPLACE_WITH_QUIZ_FORM_ID, nothing is sent to
+   SendFox: visitors pass the gate and see their result, but no signup
+   is recorded.
+   ===================================================================== */
+const SENDFOX_QUIZ_FORM = '3qo6zj';
+
 (function(){
   var questions = [
     {
@@ -287,7 +321,7 @@
         setTimeout(function(){
           questionCard.style.display = 'none';
           quizProgress.style.display = 'none';
-          showResult();
+          showCalculating();
         }, 300);
       }
     }, 400);
@@ -300,19 +334,111 @@
     progressFill.style.width = (qNum / total * 100) + '%';
   }
 
-  function showResult(){
+  /* ---------- Calculating pause, then the email gate ---------- */
+  var CALC_MS = 1800;      // "Calculating your readiness result..." pause
+  var FALLBACK_MS = 7000;  // never keep anyone on the gate longer than this
+
+  var calcScreen = document.getElementById('quiz-calc');
+  var gate = document.getElementById('email-gate');
+  var gateHeading = document.getElementById('email-gate-h2');
+  var gateForm = gate.querySelector('form.sendfox-form');
+  var gateBtn = gateForm.querySelector('button[type="submit"]');
+  var inboxNote = document.getElementById('result-inbox');
+  var formIdSet = SENDFOX_QUIZ_FORM.indexOf('REPLACE_') !== 0;
+
+  // Set before SendFox's form.js binds (it binds on DOMContentLoaded and reads the action at submit time).
+  gateForm.id = SENDFOX_QUIZ_FORM;
+  gateForm.action = 'https://sendfox.com/form/m44x5n/' + SENDFOX_QUIZ_FORM;
+
+  function bringIntoView(el){
+    var top = el.getBoundingClientRect().top;
+    if(top < 80 || top > window.innerHeight * 0.6){
+      window.scrollTo(0, Math.max(0, top + window.pageYOffset - 100));
+    }
+  }
+
+  function showCalculating(){
+    calcScreen.hidden = false;
+    bringIntoView(calcScreen);
+    setTimeout(function(){
+      calcScreen.hidden = true;
+      gate.hidden = false;
+      bringIntoView(gate);
+      gateHeading.focus({ preventScroll: true });
+    }, CALC_MS);
+  }
+
+  var pending = false, finished = false, firstName = '', timer = null, observers = [];
+
+  // Registered before form.js binds, so this runs first on submit.
+  gateForm.addEventListener('submit', function(e){
+    if(pending){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+    pending = true;
+    // Capture the name now: form.js resets the form on success.
+    firstName = ((gateForm.querySelector('[name="first_name"]') || {}).value || '').trim();
+    gateBtn.disabled = true;
+    gateBtn.textContent = 'Unlocking your result...';
+
+    if(!formIdSet || !window.SENDFOX_FORM_LOADED){
+      // No form ID yet, or form.js failed to load (e.g. blocked). Never post or
+      // navigate away: just show the result.
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if(!formIdSet && window.console){ console.warn('quiz.html: SENDFOX_QUIZ_FORM is still a placeholder, so no signup was sent.'); }
+      finish(false);
+      return;
+    }
+
+    // form.js submits asynchronously (XHR) and appends p.sendfox-message
+    // (.success or .error) to the form when SendFox responds.
+    var msgObserver = new MutationObserver(function(){
+      var msg = gateForm.querySelector('.sendfox-message');
+      if(msg){ finish(msg.classList.contains('success')); }
+    });
+    msgObserver.observe(gateForm, { childList: true, subtree: true });
+
+    // On a network error form.js only re-enables the button: treat that as a response too.
+    var btnObserver = new MutationObserver(function(){
+      if(!gateBtn.disabled){ setTimeout(function(){ finish(false); }, 100); }
+    });
+    btnObserver.observe(gateBtn, { attributes: true, attributeFilter: ['disabled'] });
+
+    observers = [msgObserver, btnObserver];
+    timer = setTimeout(function(){ finish(false); }, FALLBACK_MS);
+  });
+
+  function finish(signedUp){
+    if(finished) return;
+    finished = true;
+    clearTimeout(timer);
+    observers.forEach(function(o){ o.disconnect(); });
+    gate.hidden = true;
+    showResult(signedUp);
+  }
+
+  function showResult(signedUp){
     var card;
     if(totalScore >= 11){ card = resultStrong; }
     else if(totalScore >= 7){ card = resultCall; }
     else { card = resultNotNow; }
 
+    if(signedUp){
+      inboxNote.textContent = (firstName ? 'Thanks, ' + firstName + '. ' : '') +
+        "We've also sent a copy of your readiness breakdown to your inbox.";
+      inboxNote.hidden = false;
+    }
+
     card.classList.add('is-visible');
     void card.offsetWidth;
     card.classList.add('is-shown');
+    bringIntoView(signedUp ? inboxNote : card);
+    var h = card.querySelector('h2');
+    if(h){ h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
 
   renderQuestion(0);
 })();
 </script>
+<script src="https://cdn.sendfox.com/js/form.js" charset="utf-8"></script>
 </body>
 </html>

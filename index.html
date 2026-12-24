@@ -200,7 +200,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script src="https://unpkg.com/lucide@latest"></script>
 <script type="speculationrules">
 {
@@ -224,7 +224,7 @@
     <a href="/" class="nav__logo" aria-label="EFT Practitioner Training home">EFT Practitioner Training</a>
     <nav class="nav__links" aria-label="Primary navigation">
       <a href="quiz.html" class="nav__text-link"><i data-lucide="list-checks" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"></i>Take the Quiz</a>
-      <a href="#guide" class="nav__text-link"><i data-lucide="globe" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"></i>Free Comparison Guide</a>
+      <a href="/comparison-guide.html" class="nav__text-link"><i data-lucide="globe" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"></i>Free Comparison Guide</a>
       <a href="#enrol" class="nav__btn nav__btn--sage">Enrol Now</a>
     </nav>
     <button class="nav__hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
@@ -235,7 +235,7 @@
   </div>
   <div class="nav__mobile" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
     <a href="quiz.html"><i data-lucide="list-checks" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"></i>Take the Quiz</a>
-    <a href="#guide"><i data-lucide="globe" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"></i>Free Comparison Guide</a>
+    <a href="/comparison-guide.html"><i data-lucide="globe" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"></i>Free Comparison Guide</a>
     <a href="#enrol" class="nav__btn nav__btn--sage">Enrol Now</a>
   </div>
 </header>
@@ -996,20 +996,15 @@
     <div class="guide__content">
       <span class="label reveal">Free download</span>
       <h2 id="guide-h2" class="reveal">Not sure which EFT school is right for you?</h2>
-      <p class="guide__sub">Download the EFT Schools Comparison Guide, an 8-page PDF comparing the top 5 EFT schools on price, accreditation, style, special features, and guarantee policies. Free, no strings attached.</p>
+      <p class="guide__sub">Download the EFT Schools Comparison Guide, an 8-page PDF comparing the top 5 EFT schools on price, accreditation, format, case studies, and guarantee policies. Free, no strings attached.</p>
+      <div class="guide__cta reveal reveal-delay-1">
+        <a href="/comparison-guide.html" class="btn btn--orange guide__btn">Get the Free Comparison Guide</a>
+        <p class="guide__cta-note">8-page PDF · 5 schools compared · Sent straight to your inbox.</p>
+      </div>
     </div>
-    <div class="guide__form reveal reveal-delay-1">
-      <form class="guide__form-inner sendfox-form" id="1jl7p8" action="https://sendfox.com/form/m44x5n/1jl7p8" method="post" data-async="true" data-recaptcha="false" aria-label="Get the EFT Comparison Guide">
-        <label for="sendfox_form_name" class="sr-only">First Name</label>
-        <input id="sendfox_form_name" class="guide__input" type="text" name="first_name" placeholder="First name" required autocomplete="given-name">
-        <label for="sendfox_form_email" class="sr-only">Email</label>
-        <input id="sendfox_form_email" class="guide__input" type="email" name="email" placeholder="Your email address" required autocomplete="email">
-        <!-- no botz please -->
-        <div style="position:absolute;left:-5000px;" aria-hidden="true"><input type="text" name="a_password" tabindex="-1" value="" autocomplete="off"></div>
-        <button type="submit" class="guide__submit">Send me the guide</button>
-        <p class="guide__privacy">No spam. Unsubscribe any time.</p>
-      </form>
-    </div>
+    <a href="/comparison-guide.html" class="guide__cover reveal reveal-delay-2" tabindex="-1" aria-hidden="true">
+      <img src="assets/comparison-guide-cover.png" alt="" class="guide__cover-img" width="528" height="673" loading="lazy" decoding="async">
+    </a>
   </div>
 </section>
 
@@ -1043,6 +1038,5 @@
 
 <script src="main.js?v=3"></script>
 <script>lucide.createIcons();</script>
-<script src="https://cdn.sendfox.com/js/form.js" charset="utf-8"></script>
 </body>
 </html>

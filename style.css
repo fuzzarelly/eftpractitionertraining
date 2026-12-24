@@ -280,7 +280,15 @@ p:last-child{margin-bottom:0}
 /* GUIDE */
 .guide{background:var(--sage-light);border-top:1px solid rgba(79,128,112,.15);border-bottom:1px solid rgba(79,128,112,.15)}
 .guide .container{display:flex;flex-direction:column;gap:2rem}
-@media(min-width:640px){.guide .container{flex-direction:row;align-items:center}.guide__content{flex:1}.guide__form{flex-shrink:0;width:290px}}
+@media(min-width:640px){.guide .container{flex-direction:row;align-items:center;gap:2.5rem}.guide__content{flex:1}}
+/* Guide CTA (links to /comparison-guide.html; the opt-in form lives on that page) */
+.guide__cta{margin-top:1.5rem}
+.guide__btn{padding:.9375rem 1.75rem;font-size:1rem}
+.guide__cta-note{margin-top:.75rem;font-size:.8125rem;color:var(--muted)}
+.guide__cover{display:block;align-self:center;flex-shrink:0;line-height:0}
+.guide__cover-img{display:block;width:150px;height:auto;border-radius:5px;box-shadow:0 1px 2px rgba(20,40,60,.18),0 16px 32px -14px rgba(20,40,60,.42)}
+@media(min-width:640px){.guide__cover-img{width:180px}}
+@media(max-width:639px){.guide__btn{display:block;width:100%}}
 .guide .label{color:var(--sage)}
 .guide h2{font-size:1.375rem;color:var(--charcoal);margin-bottom:.5rem}
 .guide__sub{font-size:.9375rem;color:var(--body)}
@@ -405,6 +413,27 @@ p:last-child{margin-bottom:0}
 .quiz-footer p{font-size:.8125rem;color:var(--muted);margin-bottom:.5rem}
 .quiz-footer a{color:var(--sage);font-size:.8125rem}
 .quiz-footer a:hover{text-decoration:underline}
+/* Quiz: calculating pause + SendFox email gate */
+.quiz-calc[hidden],.quiz-gate[hidden],.quiz-result__inbox[hidden]{display:none}
+.quiz-calc{text-align:center;padding:3rem 1rem}
+.quiz-calc__spinner{display:block;width:38px;height:38px;margin:0 auto 1.125rem;border:3px solid var(--stone);border-top-color:#E8924A;border-radius:50%;animation:quiz-spin .8s linear infinite}
+.quiz-calc p{font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:1.0625rem;color:var(--charcoal)}
+@keyframes quiz-spin{to{transform:rotate(360deg)}}
+@keyframes quiz-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.quiz-gate{background:#fff;border:.5px solid var(--stone-mid);border-radius:var(--r-lg);padding:2.25rem 1.75rem;text-align:center;animation:quiz-in .45s ease both}
+.quiz-gate h2{font-size:1.375rem;margin-bottom:.625rem}
+.quiz-gate h2:focus{outline:none}
+.quiz-gate__sub{font-size:.9375rem;color:var(--body);line-height:1.65;max-width:440px;margin:0 auto 1.5rem}
+.quiz-gate__form{display:flex;flex-direction:column;gap:.625rem;max-width:360px;margin:0 auto}
+.quiz-gate__form .guide__input{text-align:center;padding:.875rem 1rem;font-size:1rem}
+.quiz-gate__submit{width:100%;padding:.9375rem 1rem;font-size:1rem}
+.quiz-gate__submit:disabled{opacity:.75;cursor:wait;transform:none}
+.quiz-gate__privacy{font-size:.8125rem;color:var(--muted);margin-top:.125rem}
+.quiz-gate .sendfox-message{font-size:.875rem;color:var(--body)}
+.quiz-gate .sendfox-message.error{color:#A8442A}
+.quiz-result h2:focus{outline:none}
+.quiz-result__inbox{background:var(--sage-light);border:1px solid rgba(79,128,112,.25);border-radius:var(--r);padding:.875rem 1.125rem;margin-bottom:1rem;font-size:.9375rem;color:var(--charcoal);text-align:center}
+@media(prefers-reduced-motion:reduce){.quiz-calc__spinner{animation-duration:2.4s}.quiz-gate{animation:none}}
 
 /* EXIT / TIMED POPUP */
 .popup-overlay{position:fixed;inset:0;background:rgba(28,40,48,.55);display:none;align-items:center;justify-content:center;padding:1.25rem;z-index:200;opacity:0;transition:opacity .25s ease}
@@ -621,6 +650,7 @@ p:last-child{margin-bottom:0}
 .bio__content{text-align:left}
 .accreditation__insurance{text-align:left}
 .guide__content{text-align:left}
+@media(max-width:639px){.guide .guide__content{text-align:center}}
 
 /* Real guide cover image (assets/comparison-guide-cover.png, 528x673: shown at half size for retina sharpness) */
 .cg-cover--img{padding:0;perspective:none}
