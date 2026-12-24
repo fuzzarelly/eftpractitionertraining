@@ -697,3 +697,25 @@ p:last-child{margin-bottom:0}
 .ca-upgrade a:not(.btn){color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
 .ca-upgrade a:not(.btn):hover{border-bottom-color:#fff}
 .ca-upgrade .btn{margin-top:.75rem}
+
+/* Quiz results: $49 tripwire offer card (Tapping Circles class) */
+.quiz-offer[hidden]{display:none}
+.quiz-offer{background:#FDF6EE;border:1.5px solid #F0D9C4;border-radius:12px;padding:1.75rem 1.25rem;margin:0 0 1.75rem;text-align:center}
+@media(min-width:640px){.quiz-offer{padding:2rem 1.75rem}}
+.quiz-offer .quiz-offer__eyebrow{color:#9A4A20;margin-bottom:.5rem}
+.quiz-offer h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(1.375rem,3.5vw,1.625rem);line-height:1.22;letter-spacing:-.01em;color:#1A4B73;margin-bottom:.75rem}
+.quiz-offer__lead{font-size:.9375rem;line-height:1.7;color:var(--body);max-width:480px;margin:0 auto 1.25rem}
+.quiz-offer__deal{background:#fff;border:1px solid var(--stone-mid);border-radius:10px;padding:1.125rem 1rem 1rem;margin:0 auto 1.25rem;max-width:440px}
+.quiz-offer__price{display:flex;align-items:baseline;justify-content:center;gap:.625rem;margin-bottom:.625rem}
+.quiz-offer__price s{font-family:'Outfit',system-ui,sans-serif;font-size:1.125rem;color:var(--muted);text-decoration-thickness:1.5px}
+.quiz-offer__price strong{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:2rem;line-height:1;color:#1A4B73}
+.quiz-offer__coupon{font-size:.875rem;line-height:2;color:var(--charcoal)}
+.quiz-offer__chip{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .25rem;border:1.5px dashed #E8924A;border-radius:6px;overflow:hidden;line-height:1.2}
+.quiz-offer__code{font-family:'Outfit',system-ui,sans-serif;font-weight:500;letter-spacing:.08em;color:#1C2830;background:#FFF4EA;padding:.3rem .5rem}
+.quiz-offer__copy{font-family:'Outfit',system-ui,sans-serif;font-size:.75rem;font-weight:500;color:#fff;background:#1A4B73;border:0;padding:.3rem .625rem;cursor:pointer;min-width:5.5rem;transition:background-color .15s}
+.quiz-offer__copy:hover{background:#153D5B}
+.quiz-offer__copy:focus-visible{outline:2px solid #1A4B73;outline-offset:2px}
+.quiz-offer__copy.is-copied{background:var(--sage)}
+.quiz-offer__credit{margin-top:.625rem;padding-top:.625rem;border-top:1px solid var(--stone);font-size:.8125rem;line-height:1.6;color:var(--muted)}
+.quiz-offer__btn{padding:.9375rem 1.5rem;font-size:1rem}
+@media(max-width:479px){.quiz-offer__btn{display:block;width:100%}}

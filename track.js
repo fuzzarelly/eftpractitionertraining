@@ -17,7 +17,7 @@
     document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function (a) {
       try { var u = new URL(a.href); u.searchParams.set('client_reference_id', ref()); a.href = u.toString(); } catch (e) {}
     });
-    document.querySelectorAll('a[href*="zylvie.com"]').forEach(function (a) {
+    document.querySelectorAll('a[href*="zylvie.com"]:not([data-keep-utm])').forEach(function (a) {
       try { var u = new URL(a.href);
         ['utm_source','utm_medium','utm_campaign'].forEach(function (k) { var v = get('mh_' + k); if (v) u.searchParams.set(k, v); });
         a.href = u.toString(); } catch (e) {}

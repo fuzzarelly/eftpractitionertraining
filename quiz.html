@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 <script type="speculationrules">
 {
   "prefetch": [{
@@ -102,6 +102,21 @@
 
     <div id="result">
     <p class="quiz-result__inbox" id="result-inbox" hidden></p>
+
+    <!-- TRIPWIRE OFFER: moved by the quiz script into the shown result card,
+         after the results breakdown and before that card's main CTA buttons. -->
+    <div class="quiz-offer" id="tripwire-offer" hidden>
+      <span class="label quiz-offer__eyebrow">Want a smaller first step?</span>
+      <h3>Start Leading EFT With "How to Run EFT Tapping Circles"</h3>
+      <p class="quiz-offer__lead">Not quite ready to jump straight into full certification? Learn how to plan, lead, and grow your own EFT tapping circles in person or online in this 78-minute online class (includes the 5-page Facilitator's Blueprint Guide PDF).</p>
+      <div class="quiz-offer__deal">
+        <p class="quiz-offer__price"><span class="sr-only">Regular price </span><s>$79</s> <span class="sr-only">Now </span><strong>$49 USD</strong></p>
+        <p class="quiz-offer__coupon">Use coupon code <span class="quiz-offer__chip"><span class="quiz-offer__code">CIRCLES30</span><button type="button" class="quiz-offer__copy" data-copy="CIRCLES30" aria-label="Copy coupon code CIRCLES30">Copy code</button></span> at checkout to save $30.</p>
+        <p class="quiz-offer__credit">Plus, if you join the full Level 1 &amp; 2 EFT Practitioner Training later, you get a $50 student credit toward the enrolment fee.</p>
+      </div>
+      <a href="https://zylvie.com/michaelhetherington/p/eft-tapping-circles?utm_source=eftpractitionertraining&amp;utm_medium=quiz_results&amp;utm_campaign=eft_tapping_circles" class="btn btn--orange quiz-offer__btn" target="_blank" rel="noopener" data-keep-utm>Get the Tapping Circles Class for $49</a>
+      <span class="sr-only" id="copy-status" aria-live="polite"></span>
+    </div>
 
     <!-- RESULT: STRONG FIT -->
     <div class="quiz-result" id="result-strong">
@@ -428,6 +443,11 @@ const SENDFOX_QUIZ_FORM = '3qo6zj';
       inboxNote.hidden = false;
     }
 
+    // Tripwire offer: after this card's results breakdown, before its main CTA buttons.
+    var offer = document.getElementById('tripwire-offer');
+    var ctas = card.querySelector('.cta-group');
+    if(offer && ctas){ card.insertBefore(offer, ctas); offer.hidden = false; }
+
     card.classList.add('is-visible');
     void card.offsetWidth;
     card.classList.add('is-shown');
@@ -435,6 +455,33 @@ const SENDFOX_QUIZ_FORM = '3qo6zj';
     var h = card.querySelector('h2');
     if(h){ h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
+
+  /* ---------- "Copy code" button on the tripwire offer ---------- */
+  var copyStatus = document.getElementById('copy-status');
+  document.querySelectorAll('.quiz-offer__copy').forEach(function(btn){
+    var label = btn.textContent, resetTimer;
+    btn.addEventListener('click', function(){
+      var code = btn.getAttribute('data-copy');
+      var done = function(){
+        btn.textContent = 'Copied!';
+        btn.classList.add('is-copied');
+        if(copyStatus){ copyStatus.textContent = 'Coupon code ' + code + ' copied.'; }
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function(){ btn.textContent = label; btn.classList.remove('is-copied'); if(copyStatus){ copyStatus.textContent = ''; } }, 2000);
+      };
+      var fallback = function(){
+        var ta = document.createElement('textarea');
+        ta.value = code; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(ta);
+        done();
+      };
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(code).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
 
   renderQuestion(0);
 })();
