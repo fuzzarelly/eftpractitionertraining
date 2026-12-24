@@ -187,6 +187,32 @@ p:last-child{margin-bottom:0}
 .accred-card__stat{font-size:1.875rem;font-weight:500;color:var(--slate);display:block;margin-bottom:.625rem}
 .accred-card__label{font-size:.875rem;color:var(--muted);margin:0;line-height:1.55}
 @media(min-width:640px){.accreditation__main{flex-direction:row;align-items:center;justify-content:center}.accred-cards{grid-template-columns:repeat(3,1fr)}}
+/* IICT vs EFT International comparison (inside .accreditation) */
+.accred-compare{margin:2.5rem 0 2rem}
+.accred-compare__title{font-size:clamp(1.1875rem,2.8vw,1.4375rem);line-height:1.35;color:var(--charcoal);margin-bottom:.875rem}
+.accreditation__body .accred-compare__lead{font-size:.9375rem;color:var(--body);line-height:1.7;max-width:660px;margin:0 auto 1.5rem}
+.accred-compare__table{width:100%;border-collapse:separate;border-spacing:0;border:.5px solid var(--stone-mid);border-radius:var(--r-lg);overflow:hidden;text-align:left;font-size:.875rem;line-height:1.6;table-layout:fixed}
+.accred-compare__table th,.accred-compare__table td{padding:.875rem 1rem;vertical-align:top;border-bottom:1px solid var(--stone);overflow-wrap:break-word}
+.accred-compare__table tbody tr:last-child th,.accred-compare__table tbody tr:last-child td{border-bottom:none}
+.accred-compare__table thead th{font-family:'Outfit',system-ui,sans-serif;font-size:.875rem;font-weight:500;color:var(--charcoal);background:var(--stone);line-height:1.35}
+.accred-compare__table thead th:first-child{width:22%}
+.accred-compare__table thead th.is-featured{background:var(--sage);color:#E8F4F0}
+.accred-compare__table tbody th{font-family:'Outfit',system-ui,sans-serif;font-size:.875rem;font-weight:500;color:var(--charcoal);background:var(--warm-white)}
+.accred-compare__table td{color:var(--body);background:#fff}
+.accred-compare__table td.is-featured{background:var(--sage-light)}
+.accreditation__body .accred-compare__note{background:var(--sage-light);border-left:3px solid var(--sage);border-radius:0 var(--r) var(--r) 0;padding:1rem 1.125rem;margin:1.5rem 0 0;text-align:left;font-size:.9375rem;color:var(--body);line-height:1.65}
+@media(max-width:639px){
+  .accred-compare__table,.accred-compare__table tbody,.accred-compare__table tr,.accred-compare__table th,.accred-compare__table td{display:block;width:100%}
+  .accred-compare__table{border:none;border-radius:0;overflow:visible;table-layout:auto}
+  .accred-compare__table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .accred-compare__table tbody tr{border:.5px solid var(--stone-mid);border-radius:var(--r-lg);overflow:hidden;margin-bottom:.75rem}
+  .accred-compare__table tbody tr:last-child{margin-bottom:0}
+  .accred-compare__table tbody th{background:var(--stone);padding:.625rem 1rem}
+  .accred-compare__table tbody tr:last-child th{border-bottom:1px solid var(--stone)}
+  .accred-compare__table td::before{content:attr(data-label);display:block;font-family:'Outfit',system-ui,sans-serif;font-size:.6875rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+  .accred-compare__table td.is-featured::before{color:var(--sage)}
+  .accred-compare__table tbody tr:last-child td:first-of-type{border-bottom:1px solid var(--stone)}
+}
 .accreditation__countries{margin-top:1.5rem}
 .accreditation__countries h4{font-size:.875rem;color:var(--muted);margin-bottom:.625rem;font-weight:500}
 .accreditation__country-list{font-size:.8125rem;color:var(--muted);line-height:1.9}
