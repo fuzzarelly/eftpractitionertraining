@@ -414,7 +414,7 @@ p:last-child{margin-bottom:0}
 .quiz-footer a{color:var(--sage);font-size:.8125rem}
 .quiz-footer a:hover{text-decoration:underline}
 /* Quiz: calculating pause + SendFox email gate */
-.quiz-calc[hidden],.quiz-gate[hidden],.quiz-result__inbox[hidden]{display:none}
+.quiz-calc[hidden],.quiz-gate[hidden],.quiz-inbox[hidden]{display:none}
 .quiz-calc{text-align:center;padding:3rem 1rem}
 .quiz-calc__spinner{display:block;width:38px;height:38px;margin:0 auto 1.125rem;border:3px solid var(--stone);border-top-color:#E8924A;border-radius:50%;animation:quiz-spin .8s linear infinite}
 .quiz-calc p{font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:1.0625rem;color:var(--charcoal)}
@@ -432,7 +432,15 @@ p:last-child{margin-bottom:0}
 .quiz-gate .sendfox-message{font-size:.875rem;color:var(--body)}
 .quiz-gate .sendfox-message.error{color:#A8442A}
 .quiz-result h2:focus{outline:none}
-.quiz-result__inbox{background:var(--sage-light);border:1px solid rgba(79,128,112,.25);border-radius:var(--r);padding:.875rem 1.125rem;margin-bottom:1rem;font-size:.9375rem;color:var(--charcoal);text-align:center}
+.quiz-inbox{display:flex;align-items:flex-start;gap:1rem;background:#fff;border:1.5px solid var(--sage);border-radius:12px;padding:1.125rem 1.25rem;margin-bottom:1.25rem;text-align:left;animation:quiz-in .45s ease both}
+.quiz-inbox__icon{width:52px;height:52px;flex-shrink:0;overflow:visible}
+.quiz-inbox__badge{transform-box:fill-box;transform-origin:center;animation:quiz-badge .5s cubic-bezier(.3,1.6,.5,1) .45s both}
+@keyframes quiz-badge{from{transform:scale(0)}to{transform:scale(1)}}
+.quiz-inbox__title{font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:1.0625rem;color:var(--charcoal);margin-bottom:.25rem}
+.quiz-inbox__text{font-size:.9375rem;line-height:1.6;color:var(--body)}
+.quiz-inbox__text strong{color:var(--charcoal);font-weight:500}
+@media(max-width:479px){.quiz-inbox{gap:.75rem;padding:1rem}.quiz-inbox__icon{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.quiz-inbox,.quiz-inbox__badge{animation:none}}
 @media(prefers-reduced-motion:reduce){.quiz-calc__spinner{animation-duration:2.4s}.quiz-gate{animation:none}}
 
 /* EXIT / TIMED POPUP */
